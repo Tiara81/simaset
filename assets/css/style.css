@@ -1,0 +1,67 @@
+body {
+    background-color: #f5f7fa;
+}
+
+.navbar-simaset {
+    background-color: #0a1f44;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.navbar-simaset .nav-link {
+    color: rgba(255, 255, 255, 0.75);
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.navbar-simaset .nav-link:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.navbar-simaset .nav-link.active {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.navbar-simaset .navbar-brand {
+    color: #ffffff;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.table thead th {
+    white-space: nowrap;
+}
+
+.aksi-btn {
+    white-space: nowrap;
+}
+
+.btn-primary{
+    background-color: #130227;
+    outline: none;
+    box-shadow: none;
+
+}
+
+.btn-primary:hover {
+    background-color: #354f7c;
+    opacity: 0.9;
+}
+
+.btn-primary:active {
+    background-color: #1c003e;
+}
+
+.btn-secondary {
+    background-color: #ba000c;
+}
+
+.btn-secondary:hover {
+    background-color: #ff0000;
+    opacity: 0.9;
+}
