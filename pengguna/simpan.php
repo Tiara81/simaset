@@ -14,6 +14,8 @@ if ($nama === '') {
     $error[] = 'Nama wajib diisi.';
 } elseif (mb_strlen($nama) > 100) {
     $error[] = 'Nama maksimal 100 karakter.';
+} elseif (!preg_match('/^[\p{L}\s.\'-]+$/u', $nama)) {
+    $error[] = 'Nama hanya boleh berisi huruf, spasi, titik, tanda hubung, dan apostrof.';
 }
 
 if ($email === '') {

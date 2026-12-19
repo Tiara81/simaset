@@ -1,14 +1,59 @@
 <?php
 require __DIR__ . '/config/database.php';
 
-$halaman = (($_GET['page'] ?? 'pengguna') === 'produk') ? 'produk' : 'pengguna';
-$judul   = ucfirst($halaman);
+// Halaman yang diizinkan; default = dashboard
+$daftar_halaman = ['dashboard', 'pengguna', 'produk'];
+$halaman = $_GET['page'] ?? 'dashboard';
+if (!in_array($halaman, $daftar_halaman, true)) {
+    $halaman = 'dashboard';
+}
+$judul = ucfirst($halaman);
 
 include __DIR__ . '/templates/header.php';
 ?>
 
 <!-- halaman pengguna -->
-<?php if ($halaman === 'pengguna'): ?>
+<?php if ($halaman === 'dashboard'): ?>
+    <?php
+    $total_pengguna = (int)$koneksi->query("SELECT COUNT(*) AS total FROM pengguna")->fetch_assoc()['total'];
+    $total_produk   = (int)$koneksi->query("SELECT COUNT(*) AS total FROM produk")->fetch_assoc()['total'];
+    ?>
+    <h4 class="mb-3">Dashboard</h4>
+
+    <div class="row g-3">
+        <div class="col-12 col-md-6">
+            <a href="<?= BASE_URL ?>index.php?page=pengguna" class="card card-dashboard">
+                <div class="card-body d-flex align-items-center gap-3 p-4">
+                    <div class="ikon-box bg-primary-subtle text-primary">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                    <div>
+                        <div class="label">Pengguna</div>
+                        <div class="angka"><?= $total_pengguna ?></div>
+                    </div>
+                    <i class="bi bi-chevron-right ms-auto text-muted"></i>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-12 col-md-6">
+            <a href="<?= BASE_URL ?>index.php?page=produk" class="card card-dashboard">
+                <div class="card-body d-flex align-items-center gap-3 p-4">
+                    <div class="ikon-box bg-success-subtle text-success">
+                        <i class="bi bi-bag-fill"></i>
+                    </div>
+                    <div>
+                        <div class="label">Produk</div>
+                        <div class="angka"><?= $total_produk ?></div>
+                    </div>
+                    <i class="bi bi-chevron-right ms-auto text-muted"></i>
+                </div>
+            </a>
+        </div>
+    </div>
+
+<!-- Halaman Pengguna -->
+<?php elseif ($halaman === 'pengguna'): ?>
     <?php
     $hasil = $koneksi->query("SELECT id_pengguna, nama_pengguna, email FROM pengguna ORDER BY id_pengguna DESC");
     ?>
@@ -43,15 +88,17 @@ include __DIR__ . '/templates/header.php';
                                     <td><?= e($row['nama_pengguna']) ?></td>
                                     <td><?= e($row['email']) ?></td>
                                     <td class="aksi-btn">
+                                        <!-- tombol edit -->
                                         <a href="<?= BASE_URL ?>pengguna/edit.php?id=<?= (int)$row['id_pengguna'] ?>"
                                             class="btn btn-sm btn-warning" title="Edit">
                                             <i class="bi bi-pencil-square"></i><span class="d-none d-md-inline ms-1">Edit</span>
                                         </a>
+                                        <!-- tombol hapus -->
                                         <form action="<?= BASE_URL ?>pengguna/hapus.php" method="post"
                                             class="d-inline form-hapus" data-nama="<?= e($row['nama_pengguna']) ?>">
                                             <input type="hidden" name="id" value="<?= (int)$row['id_pengguna'] ?>">
                                             <button type="submit" class="btn btn-sm btn-danger" title="Hapus">
-                                            <i class="bi bi-trash-fill"></i><span class="d-none d-md-inline ms-1">Hapus</span>
+                                                <i class="bi bi-trash-fill"></i><span class="d-none d-md-inline ms-1">Hapus</span>
                                             </button>
                                         </form>
                                     </td>
@@ -103,13 +150,13 @@ include __DIR__ . '/templates/header.php';
                                     <td>Rp <?= number_format((int)$row['harga'], 0, ',', '.') ?></td>
                                     <td><?= (int)$row['stok'] ?></td>
                                     <td class="aksi-btn">
-                                        <a href="<?= BASE_URL ?>pengguna/edit.php?id=<?= (int)$row['id_pengguna'] ?>"
+                                        <a href="<?= BASE_URL ?>produk/edit.php?id=<?= (int)$row['id_produk'] ?>"
                                             class="btn btn-sm btn-warning" title="Edit">
                                             <i class="bi bi-pencil-square"></i><span class="d-none d-md-inline ms-1">Edit</span>
                                         </a>
-                                        <form action="<?= BASE_URL ?>pengguna/hapus.php" method="post"
-                                            class="d-inline form-hapus" data-nama="<?= e($row['nama']) ?>">
-                                            <input type="hidden" name="id" value="<?= (int)$row['id_pengguna'] ?>">
+                                        <form action="<?= BASE_URL ?>produk/hapus.php" method="post"
+                                            class="d-inline form-hapus" data-nama="<?= e($row['nama_produk']) ?>">
+                                            <input type="hidden" name="id" value="<?= (int)$row['id_produk'] ?>">
                                             <button type="submit" class="btn btn-sm btn-danger" title="Hapus">
                                             <i class="bi bi-trash-fill"></i><span class="d-none d-md-inline ms-1">Hapus</span>
                                             </button>

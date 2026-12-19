@@ -9,10 +9,19 @@ function kapitalAwalKata(teks) {
 
 document.querySelectorAll('.input-nama').forEach(function (input) {
     input.addEventListener('input', function () {
-        var awal = input.selectionStart;
-        var akhir = input.selectionEnd;
-        input.value = kapitalAwalKata(input.value);
-        input.setSelectionRange(awal, akhir); // kursor tidak loncat ke ujung
+        var posisi = input.selectionStart;
+        var sebelum = input.value;
+
+        // Buang semua karakter selain huruf dan spasi (angka, simbol)
+        var bersih = sebelum.replace(/[^\p{L}\s.'-]/gu, '');
+        bersih = kapitalAwalKata(bersih);
+
+        if (bersih !== sebelum) {
+            // Geser kursor sesuai jumlah karakter yang dibuang
+            posisi = Math.max(0, posisi - (sebelum.length - bersih.length));
+            input.value = bersih;
+            input.setSelectionRange(posisi, posisi);
+        }
     });
 });
 

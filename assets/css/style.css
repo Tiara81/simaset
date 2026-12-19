@@ -28,6 +28,36 @@ body {
     color: #ffffff;
 }
 
+.card-dashboard{
+    display: block;
+    text-decoration:none;
+    color: inherit;
+    border-radius: 1rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-dashboard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.card-dashboard .ikon-box{
+    width: 64px;
+    height: 64px;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.card-dashboard .angka{
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
 .card {
     border: none;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);

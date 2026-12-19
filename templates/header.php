@@ -1,5 +1,4 @@
 <?php
-// Variabel dari halaman: $halaman ('pengguna' / 'produk'), $judul
 $halaman = $halaman ?? '';
 $judul   = $judul ?? 'SIMASET';
 ?>
@@ -17,7 +16,7 @@ $judul   = $judul ?? 'SIMASET';
 
 <nav class="navbar navbar-expand-lg navbar-dark navbar-simaset mb-4">
     <div class="container">
-        <a class="navbar-brand fw-bold" href="<?= BASE_URL ?>index.php">
+        <a class="navbar-brand fw-bold" href="<?= BASE_URL ?>index.php?page=dashboard">
             <i class="bi bi-box-seam-fill me-2"></i>SIMASET
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuUtama">
@@ -25,6 +24,12 @@ $judul   = $judul ?? 'SIMASET';
         </button>
         <div class="collapse navbar-collapse" id="menuUtama">
             <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link <?= $halaman === 'dashboard' ? 'active fw-bold' : '' ?>"
+                        href="<?= BASE_URL ?>index.php?page=dashboard">
+                        <i class="bi bi-speedometer2 me-1"></i> Dashboard
+                    </a>
+                </li>
                 <li class="nav-item">
                     <a class="nav-link <?= $halaman === 'pengguna' ? 'active fw-bold' : '' ?>"
                        href="<?= BASE_URL ?>index.php?page=pengguna">

@@ -3,7 +3,7 @@
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 // Sesuaikan jika nama folder/DB berbeda
-define('BASE_URL', '/simaset/');
+define('BASE_URL', '/');
 
 $host = 'localhost';
 $user = 'root';

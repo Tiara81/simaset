@@ -27,13 +27,13 @@ if ($nama === '') {
 if ($harga === '') {
     $error[] = 'Harga wajib diisi.';
 } elseif (!ctype_digit($harga) || strlen($harga) > 10) {
-    $error[] = 'Harga harus berupa angka (tidak boleh negatif).';
+    $error[] = 'Harga harus berupa angka dan tidak boleh negatif!';
 }
 
 if ($stok === '') {
     $error[] = 'Stok wajib diisi.';
 } elseif (!ctype_digit($stok) || strlen($stok) > 9) {
-    $error[] = 'Stok harus berupa angka dan tidak boleh negatif.';
+    $error[] = 'Stok harus berupa angka dan tidak boleh negatif!';
 }
 
 if ($error) {
@@ -61,7 +61,6 @@ try {
     $stmt->bind_param('siii', $nama, $harga, $stok, $id);
     $stmt->execute();
     $stmt->close();
-
     set_flash('success', 'Data produk berhasil diperbarui.');
     redirect('index.php?page=produk');
 } catch (mysqli_sql_exception $ex) {
