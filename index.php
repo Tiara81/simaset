@@ -12,7 +12,7 @@ $judul = ucfirst($halaman);
 include __DIR__ . '/templates/header.php';
 ?>
 
-<!-- halaman pengguna -->
+<!-- halaman dahsbord -->
 <?php if ($halaman === 'dashboard'): ?>
     <?php
     $total_pengguna = (int)$koneksi->query("SELECT COUNT(*) AS total FROM pengguna")->fetch_assoc()['total'];
