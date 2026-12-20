@@ -8,6 +8,7 @@ if (!ctype_digit((string)$id)) {
 }
 $id = (int)$id;
 
+// Ambil data pengguna berdasarkan ID
 $stmt = $koneksi->prepare("SELECT id_pengguna, nama_pengguna, email FROM pengguna WHERE id_pengguna = ?");
 $stmt->bind_param('i', $id);
 $stmt->execute();

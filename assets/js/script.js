@@ -1,4 +1,9 @@
 // ===== Kapital otomatis di awal setiap kata (field nama pengguna) =====
+/**
+ * 
+ * @param {"budi sasno"} teks: string
+ * @returns {"Budi Sasno"}
+ */
 function kapitalAwalKata(teks) {
     return teks
         .toLowerCase()
@@ -17,7 +22,6 @@ document.querySelectorAll('.input-nama').forEach(function (input) {
         bersih = kapitalAwalKata(bersih);
 
         if (bersih !== sebelum) {
-            // Geser kursor sesuai jumlah karakter yang dibuang
             posisi = Math.max(0, posisi - (sebelum.length - bersih.length));
             input.value = bersih;
             input.setSelectionRange(posisi, posisi);
